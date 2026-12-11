@@ -3,170 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FinGo - acompanhamento de metas financeiras.">
+  <meta name="description" content="FinGo - acompanhamento de metas financeiras pessoais.">
   <title>FinGo | Metas financeiras</title>
-
-  <!-- Tailwind CSS via CDN. Não há JavaScript de aplicação nesta atividade. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen">
+<body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#" aria-label="FinGo - Início">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" role="img">
-            <rect x="5" y="19" width="6" height="15" rx="1.5"></rect>
-            <rect x="16" y="12" width="6" height="22" rx="1.5"></rect>
-            <rect x="27" y="5" width="6" height="29" rx="1.5"></rect>
-            <path d="M7 14 L18 9 L29 3" class="brand-trend"></path>
-          </svg>
-        </span>
-        <span>Fin<span>Go</span></span>
+      <a class="brand" href="#metas" aria-label="FinGo">
+        <span class="brand-mark" aria-hidden="true">▥</span><span>Fin<span class="brand-green">Go</span></span>
       </a>
-
-      <nav class="side-nav">
-        <a class="nav-link" href="#" aria-label="Início">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-          <span>Início</span>
-        </a>
-        <a class="nav-link active" href="#" aria-current="page" aria-label="Metas">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>Metas</span>
-        </a>
-        <a class="nav-link" href="#" aria-label="Transações">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
-          <span>Transações</span>
-        </a>
-        <a class="nav-link" href="#" aria-label="Relatórios">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
-          <span>Relatórios</span>
-        </a>
-        <a class="nav-link" href="#" aria-label="Notificações">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-          <span>Notificações</span><span class="notification-count">2</span>
-        </a>
-        <a class="nav-link" href="#" aria-label="Configurações">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9L6.1 12l1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.9z"/></svg>
-          <span>Configurações</span>
-        </a>
+      <nav class="side-nav" aria-label="Menu">
+        <a class="nav-link" href="#inicio"><span aria-hidden="true">⌂</span>Início</a>
+        <a class="nav-link active" href="#metas" aria-current="page"><span aria-hidden="true">⬡</span>Metas</a>
+        <a class="nav-link" href="#transacoes"><span aria-hidden="true">☷</span>Transações</a>
+        <a class="nav-link" href="#relatorios"><span aria-hidden="true">▤</span>Relatórios</a>
+        <a class="nav-link" href="#notificacoes"><span aria-hidden="true">♧</span>Notificações <span class="notification-count">2</span></a>
+        <a class="nav-link" href="#configuracoes"><span aria-hidden="true">⚙</span>Configurações</a>
       </nav>
-
       <div class="sidebar-footer">FinGo · Controle seus objetivos</div>
     </aside>
 
-    <main class="main-area">
+    <main class="main-area" id="metas">
       <header class="topbar">
-        <div class="mobile-brand">Fin<span>Go</span></div>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <div class="topbar-spacer"></div>
-        <a class="top-icon" href="#" aria-label="Notificações">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-          <span class="top-dot"></span>
-        </a>
-        <div class="profile">
-          <span class="avatar">FS</span>
-          <span class="profile-greeting">Olá, Fernando</span>
-          <span class="chevron" aria-hidden="true">⌄</span>
-        </div>
+        <button class="icon-button" id="notificationsButton" type="button" aria-label="Notificações">♧<span class="notification-dot"></span></button>
+        <div class="profile"><span class="avatar">FS</span><span class="profile-greeting">Olá, Fernando</span><span class="chevron">⌄</span></div>
       </header>
 
-      <section class="content">
+      <section class="content" aria-labelledby="pageTitle">
         <div class="page-heading">
           <div>
             <p class="eyebrow">PLANEJAMENTO FINANCEIRO</p>
-            <h1>Metas financeiras</h1>
+            <h1 id="pageTitle">Metas financeiras</h1>
             <p class="subtitle">Acompanhe seus objetivos e veja o seu progresso.</p>
           </div>
-          <a class="primary-button" href="#">
-            <span class="plus" aria-hidden="true">+</span>
-            Nova meta
-          </a>
+          <button class="primary-button" id="newGoalButton" type="button"><span aria-hidden="true">＋</span> Nova meta</button>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Filtrar metas por status">
-          <a class="tab selected" href="#" role="tab" aria-selected="true">Todas <span>(4)</span></a>
-          <a class="tab" href="#" role="tab" aria-selected="false">Em andamento <span>(3)</span></a>
-          <a class="tab" href="#" role="tab" aria-selected="false">Concluídas <span>(1)</span></a>
+        <div class="tabs" role="group" aria-label="Filtrar metas por status">
+          <button class="tab selected" type="button" data-filter="all" aria-pressed="true">Todas <span id="countAll">4</span></button>
+          <button class="tab" type="button" data-filter="progress" aria-pressed="false">Em andamento <span id="countProgress">3</span></button>
+          <button class="tab" type="button" data-filter="completed" aria-pressed="false">Concluídas <span id="countCompleted">1</span></button>
         </div>
 
         <section class="table-card" aria-label="Lista de metas financeiras">
           <div class="table-scroll">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Nome da meta</th>
-                  <th scope="col">Valor objetivo</th>
-                  <th scope="col">Valor acumulado</th>
-                  <th scope="col">Progresso</th>
-                  <th scope="col">Prazo</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <div class="goal-name"><span class="goal-icon plane">✈</span><span>Viagem Europa</span></div>
-                  </td>
-                  <td class="money">R$ 15.000,00</td>
-                  <td class="money">R$ 7.500,00</td>
-                  <td>
-                    <div class="progress-cell"><div class="progress-track"><span style="width:50%"></span></div><span class="progress-value">50%</span></div>
-                  </td>
-                  <td>30/06/2028</td>
-                  <td><span class="status in-progress">Em andamento</span></td>
-                  <td><a class="action-menu" href="#" aria-label="Mais ações para Viagem Europa">•••</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="goal-name"><span class="goal-icon car">▰</span><span>Comprar um Carro</span></div>
-                  </td>
-                  <td class="money">R$ 60.000,00</td>
-                  <td class="money">R$ 25.000,00</td>
-                  <td>
-                    <div class="progress-cell"><div class="progress-track"><span style="width:42%"></span></div><span class="progress-value">42%</span></div>
-                  </td>
-                  <td>15/12/2028</td>
-                  <td><span class="status in-progress">Em andamento</span></td>
-                  <td><a class="action-menu" href="#" aria-label="Mais ações para Comprar um Carro">•••</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="goal-name"><span class="goal-icon home">⌂</span><span>Reforma da Casa</span></div>
-                  </td>
-                  <td class="money">R$ 45.000,00</td>
-                  <td class="money">R$ 8.000,00</td>
-                  <td>
-                    <div class="progress-cell"><div class="progress-track"><span style="width:18%"></span></div><span class="progress-value">18%</span></div>
-                  </td>
-                  <td>10/12/2027</td>
-                  <td><span class="status in-progress">Em andamento</span></td>
-                  <td><a class="action-menu" href="#" aria-label="Mais ações para Reforma da Casa">•••</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="goal-name"><span class="goal-icon shield">✓</span><span>Reserva de Emergência</span></div>
-                  </td>
-                  <td class="money">R$ 8.000,00</td>
-                  <td class="money">R$ 8.000,00</td>
-                  <td>
-                    <div class="progress-cell"><div class="progress-track"><span style="width:100%"></span></div><span class="progress-value">100%</span></div>
-                  </td>
-                  <td>01/09/2026</td>
-                  <td><span class="status completed">Concluída</span></td>
-                  <td><a class="action-menu" href="#" aria-label="Mais ações para Reserva de Emergência">•••</a></td>
-                </tr>
+              <thead><tr><th>Nome da meta</th><th>Valor objetivo</th><th>Valor acumulado</th><th>Progresso</th><th>Prazo</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody id="goalsTable">
+                <tr data-status="progress"><td><span class="goal-name"><span class="goal-icon blue">✈</span>Viagem Europa</span></td><td>R$ 15.000,00</td><td>R$ 7.500,00</td><td><div class="progress-cell"><span class="progress-track"><span style="width:50%"></span></span><small>50%</small></div></td><td>30/06/2028</td><td><span class="status">Em andamento</span></td><td><button class="action-menu" type="button" aria-label="Ações para Viagem Europa" data-action="details">•••</button></td></tr>
+                <tr data-status="progress"><td><span class="goal-name"><span class="goal-icon gray">▰</span>Comprar um Carro</span></td><td>R$ 60.000,00</td><td>R$ 25.000,00</td><td><div class="progress-cell"><span class="progress-track"><span style="width:42%"></span></span><small>42%</small></div></td><td>15/12/2028</td><td><span class="status">Em andamento</span></td><td><button class="action-menu" type="button" aria-label="Ações para Comprar um Carro" data-action="details">•••</button></td></tr>
+                <tr data-status="progress"><td><span class="goal-name"><span class="goal-icon gray">⌂</span>Reforma da Casa</span></td><td>R$ 45.000,00</td><td>R$ 8.000,00</td><td><div class="progress-cell"><span class="progress-track"><span style="width:18%"></span></span><small>18%</small></div></td><td>10/12/2027</td><td><span class="status">Em andamento</span></td><td><button class="action-menu" type="button" aria-label="Ações para Reforma da Casa" data-action="details">•••</button></td></tr>
+                <tr data-status="completed"><td><span class="goal-name"><span class="goal-icon green">✓</span>Reserva de Emergência</span></td><td>R$ 8.000,00</td><td>R$ 8.000,00</td><td><div class="progress-cell"><span class="progress-track"><span style="width:100%"></span></span><small>100%</small></div></td><td>01/09/2026</td><td><span class="status completed">Concluída</span></td><td><button class="action-menu" type="button" aria-label="Ações para Reserva de Emergência" data-action="details">•••</button></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="table-footer">
-            <span>Exibindo <strong>4</strong> metas financeiras</span>
-            <span class="updated">Dados ilustrativos do protótipo</span>
-          </div>
+          <div class="table-footer"><span id="tableSummary">Exibindo 4 metas financeiras</span><span class="updated">Dados ilustrativos do protótipo</span></div>
         </section>
       </section>
       <footer class="page-footer">FinGo · Planeje hoje, conquiste amanhã.</footer>
     </main>
   </div>
+
+  <dialog id="goalDialog" class="goal-dialog">
+    <form id="goalForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">PLANEJAMENTO FINANCEIRO</p><h2>Adicionar nova meta</h2></div><button class="close-button" type="button" id="closeDialog" aria-label="Fechar">×</button></div>
+      <label for="goalName">Nome da meta</label><input id="goalName" name="goalName" type="text" maxlength="45" placeholder="Ex.: Curso de especialização" required>
+      <label for="goalAmount">Valor objetivo (R$)</label><input id="goalAmount" name="goalAmount" type="number" min="1" step="0.01" placeholder="10000" required>
+      <label for="goalDate">Prazo</label><input id="goalDate" name="goalDate" type="date" required>
+      <div class="dialog-actions"><button class="secondary-button" type="button" id="cancelDialog">Cancelar</button><button class="primary-button" type="submit">Salvar meta</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
